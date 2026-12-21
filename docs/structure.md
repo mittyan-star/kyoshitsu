@@ -15,8 +15,8 @@ mittyan-hp/
 │  │  ├─ CTAButton.astro
 │  │  ├─ Breadcrumbs.astro
 │  │  └─ FAQAccordion.astro
+│  ├─ content.config.ts    # ブログとイベントの読み込み設定
 │  ├─ content/
-│  │  ├─ config.ts         # Content Collections のスキーマ
 │  │  ├─ blog/
 │  │  │  └─ first-post.mdx
 │  │  └─ events/

@@ -1,43 +1,47 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { articleSchema, breadcrumbSchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
   return posts.map((entry) => ({
-    params: { slug: entry.slug },
+    params: { slug: entry.id },
     props: { entry },
   }));
 }
 
-const { entry } = Astro.props as { entry: any };
+interface Props {
+  entry: CollectionEntry<'blog'>;
+}
+
+const { entry } = Astro.props;
 const { data } = entry;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 
 const structuredData = [
   articleSchema({
     title: data.title,
     description: data.description,
-    url: `https://mittyan-star.github.io/kyoshitsu/blog/${entry.slug}`,
+    url: `https://mittyan-star.github.io/kyoshitsu/blog/${entry.id}`,
     image: data.heroImage ?? 'https://mittyan-star.github.io/kyoshitsu/og-default.png',
     publishedAt: data.publishDate,
   }),
   breadcrumbSchema([
     { name: 'ホーム', item: 'https://mittyan-star.github.io/kyoshitsu/' },
     { name: 'ブログ', item: 'https://mittyan-star.github.io/kyoshitsu/blog' },
-    { name: data.title, item: `https://mittyan-star.github.io/kyoshitsu/blog/${entry.slug}` },
+    { name: data.title, item: `https://mittyan-star.github.io/kyoshitsu/blog/${entry.id}` },
   ]),
 ];
 ---
 <BaseLayout
   title={`${data.title}｜みっちゃん塾ブログ`}
   description={data.description}
-  path={`/blog/${entry.slug}`}
+  path={`/blog/${entry.id}`}
   summary={`公開日：${data.publishDate}／生徒が説明する学びの現場レポートです。`}
   breadcrumbs={[
     { href: '/blog', label: 'ブログ' },
-    { href: `/blog/${entry.slug}`, label: data.title },
+    { href: `/blog/${entry.id}`, label: data.title },
   ]}
   structuredData={structuredData}
 >

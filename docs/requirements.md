@@ -196,7 +196,7 @@ Googleフォーム＋GAS基盤を継続利用（既存資産・通知・集計�
 
 8. 技術アーキテクチャ（③）
 
-採用：Astro v5 + Tailwind v4 + MDX + @astrojs/sitemap（Node ≥ 20.3.0）
+採用：Astro v7 + Tailwind v4 + MDX + @astrojs/sitemap（Node 24.x）
 
 Node
 
@@ -239,6 +239,7 @@ mittyan-hp/
 │  ├─ layouts/
 │  ├─ styles/          # tailwind v4: global.css
 │  ├─ components/
+│  ├─ content.config.ts    # ブログとイベントの読み込み設定
 │  ├─ content/
 │  │  ├─ blog/
 │  │  └─ events/
@@ -339,7 +340,7 @@ PR運用：feature/hp-xxx → PR → main。1PR=1目的。
 
 付録A：初期ファイル要点
 
-package.json：scripts（dev/build/preview/check/format）、engines（Node ≥ 20.3.0）。
+package.json：scripts（dev/build/preview/check/format）、engines（Node 24.x）。
 
 astro.config.mjs：Tailwind（@tailwindcss/vite）＋@astrojs/sitemap。
 
