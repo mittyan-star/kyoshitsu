@@ -14,10 +14,10 @@
     "node": "24.x"
   },
   "dependencies": {
-    "@astrojs/mdx": "^4.3.6",
+    "@astrojs/mdx": "^8.2.0",
     "@astrojs/sitemap": "^3.6.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^5.14.1",
+    "astro": "^7.5.2",
     "rss-parser": "^3.13.0",
     "tailwindcss": "^4.1.14"
   },
